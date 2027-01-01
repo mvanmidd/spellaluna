@@ -442,7 +442,7 @@ body {
 #scene-isopod.playing .cb-bubble.b1 { transform: translate(120px, 444px); animation-delay: 0.6s; }
 #scene-isopod.playing .cb-bubble.b2 { transform: translate(720px, 450px) scale(0.8); animation-delay: 2.0s; }
 
-/* --- FINALE: the vent coughs up a rare manganese nodule --- */
+/* --- happy: the vent coughs up a rare manganese nodule --- */
 
 #scene-nodule .host { transform: translate(276px, 478px) scale(0.8); }
 #scene-nodule .prize { transform: translate(456px, 320px) scale(0.15); opacity: 0; }
@@ -652,8 +652,8 @@ body {
 
 /* --- happy: a visit to the shop --- */
 
-#scene-donutshop .teddy { --jx: 435px; --jy: 316px; --js: 0.9; }
-#scene-donutshop .igloo { --jx: 645px; --jy: 318px; --js: 0.9; }
+#scene-donutshop .teddy, #scene-scubadiver .teddy { --jx: 435px; --jy: 316px; --js: 0.9; }
+#scene-donutshop .igloo, #scene-scubadiver .igloo { --jx: 645px; --jy: 318px; --js: 0.9; }
 
 /* she hops over, tube and all */
 #scene-donutshop .host { transform: translate(-70px, 474px) scale(0.9); }
@@ -686,6 +686,47 @@ body {
 #scene-donutshop.playing .cb-bubble { animation: bubble-rise 3.4s ease-in-out infinite; }
 #scene-donutshop.playing .cb-bubble.b1 { transform: translate(60px, 430px) scale(1.6); animation-delay: 0.6s; }
 #scene-donutshop.playing .cb-bubble.b2 { transform: translate(286px, 440px) scale(1.2); animation-delay: 1.8s; }
+
+/* --- happy: Teddy Scubadiver visits the shop --- */
+
+#scene-scubadiver .host { transform: translate(104px, 476px) scale(0.65); }
+#scene-scubadiver .diver { transform-box: view-box; transform: translate(-150px, 130px) rotate(14deg); }
+#scene-scubadiver.playing .diver {
+  animation: diver-in 2.5s ease-out 0.3s forwards, diver-hover 1.5s ease-in-out 2.8s infinite alternate;
+}
+@keyframes diver-in {
+  0%   { transform: translate(-150px, 130px) rotate(14deg); }
+  50%  { transform: translate(60px, 232px) rotate(4deg); }
+  100% { transform: translate(184px, 190px) rotate(-6deg); }
+}
+@keyframes diver-hover {
+  from { transform: translate(184px, 190px) rotate(-6deg); }
+  to   { transform: translate(184px, 184px) rotate(-4deg); }
+}
+/* one donut from Teddy Jellyfish for each visitor */
+#scene-scubadiver .treat { transform: translate(376px, 320px) scale(0.2); opacity: 0; }
+#scene-scubadiver .for-diver { --bite1: 4.3s; --bite2: 5.5s; --tx: 304px; --ty: 188px; --hx: 346px; --hy: 214px; }
+#scene-scubadiver .for-worm  { --bite1: 4.9s; --bite2: 6.1s; --tx: 150px; --ty: 344px; --hx: 270px; --hy: 290px; }
+#scene-scubadiver.playing .for-diver { animation: donut-deliver 1s ease-in-out 3s forwards; }
+#scene-scubadiver.playing .for-worm  { animation: donut-deliver 1.1s ease-in-out 3.5s forwards; }
+@keyframes donut-deliver {
+  0%   { transform: translate(376px, 320px) scale(0.2) rotate(0deg); opacity: 0; }
+  15%  { opacity: 1; }
+  50%  { transform: translate(var(--hx), var(--hy)) scale(0.6) rotate(-180deg); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0.76) rotate(-360deg); opacity: 1; }
+}
+#scene-scubadiver.playing .host .plume { animation: lean-in 0.8s ease-in-out 3.6s forwards; }
+
+/* the regulator keeps bubbling */
+#scene-scubadiver.playing .cb-bubble { animation: bubble-rise 2.2s ease-in-out infinite; }
+#scene-scubadiver.playing .cb-bubble.b1 { transform: translate(216px, 226px) scale(1.1); animation-delay: 2.7s; }
+#scene-scubadiver.playing .cb-bubble.b2 { transform: translate(228px, 232px) scale(0.8); animation-delay: 3.4s; }
+#scene-scubadiver.playing .cb-bubble.b3 { transform: translate(206px, 230px) scale(1.3); animation-delay: 4.1s; }
+#scene-scubadiver.playing .cb-star { animation: star-pop 1.5s ease-out forwards; }
+#scene-scubadiver.playing .cb-star.s1 { transform: translate(286px, 128px) scale(1.4); animation-delay: 4.5s; }
+#scene-scubadiver.playing .cb-star.s2 { transform: translate(210px, 300px) scale(1.4); animation-delay: 5.7s; }
+#scene-scubadiver.playing .cb-heart { animation: heart-float 2s ease-out forwards; }
+#scene-scubadiver.playing .cb-heart.h1 { transform: translate(52px, 320px) scale(1.5); animation-delay: 5.2s; }
 
 /* --- happy: the universe donut --- */
 

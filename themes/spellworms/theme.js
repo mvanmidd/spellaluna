@@ -262,6 +262,22 @@
       },
     },
 
+    scubadiver: {
+      caption: 'Teddy Scubadiver visits Deep Sea Donuts!',
+      duration: 7800,
+      // the worm's munches go through withMunches; the diver's are just crunches
+      start(scene) {
+        const blub = () => { fx.sweep(180, 420, 0.16, 'sine', 0.09); fx.sweep(240, 560, 0.14, 'sine', 0.07, 0.14); };
+        return withMunches(scene, [4900, 6100], [
+          [500, blub], [1200, blub], [1900, blub],
+          [2800, shopBell],
+          [3100, () => fx.sweep(300, 760, 0.4, 'sine', 0.1)],
+          [3600, () => fx.sweep(260, 660, 0.4, 'sine', 0.1)],
+          [4300, crunch], [5500, crunch],
+        ]);
+      },
+    },
+
     universedonut: {
       caption: 'The famous universe donut! It has stars and planets!',
       duration: 7800,
@@ -337,7 +353,6 @@
       fx.mood(plume, 'yucking', 1100, MOODS);
     },
 
-    // the finale saves its big noise for the moment she actually reaches the nodule
     onWordComplete() {
       fanfare();
     },

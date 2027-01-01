@@ -19,10 +19,10 @@ Press any key to start, then type the word shown in the tiles.
 - **Wrong letter** → a silly noise and a critter scurries past — a juicy bug or a
   dragonfly. The hero pulls a face. No penalty, and progress is kept.
 - **Word complete** → the word is spoken again and a celebration plays.
-  - *Spellaluna*: hugging her friends, learning to fly, then finding her mama, in order.
-  - *Spellasaurus*: a random one of snuggling her mommy, splashing in the water, a tail
-    crack, or playing with friends — and every third word, the golden leaf at the very
-    top of the tree.
+  - *Spellaluna*: hugging her friends, learning to fly, or finding her mama.
+  - *Spellasaurus*: snuggling her mommy, splashing in the water, a tail
+    crack, playing with friends, or the golden leaf at the very top of the tree.
+  - Every game shuffles its celebrations and plays them all before any repeats.
 
 The 🔊 button (top right) mutes speech and sound effects. **Press `+`** to add a word of
 your own for the hero to spell next.

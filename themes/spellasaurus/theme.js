@@ -157,7 +157,6 @@
       });
     },
 
-    // the finale saves its big noise for the moment she actually reaches the leaf
     onWordComplete() {
       fanfare();
     },

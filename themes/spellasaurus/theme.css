@@ -357,7 +357,7 @@ body {
 #scene-friends.playing .cb-heart.h1 { transform: translate(330px, 260px); animation-delay: 3.1s; }
 #scene-friends.playing .cb-heart.h2 { transform: translate(500px, 250px) scale(1.3); animation-delay: 3.5s; }
 
-/* --- FINALE: the golden leaf at the very top --- */
+/* --- happy: the golden leaf at the very top --- */
 
 #scene-goldenleaf .climber { transform: translate(300px, 482px) scale(0.86); }
 #scene-goldenleaf .golden-leaf {

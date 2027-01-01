@@ -25,8 +25,13 @@
     return out;
   }
 
-  function pickFrom(list, rng) {
-    return list[Math.min(Math.floor(rng() * list.length), list.length - 1)];
+  /* Shuffle for another loop, without starting on the item the last loop ended with. */
+  function reshuffle(list, last, rng) {
+    const next = shuffle(list, rng);
+    if (next.length > 1 && next[0] === last) {
+      [next[0], next[next.length - 1]] = [next[next.length - 1], next[0]];
+    }
+    return next;
   }
 
   /*
@@ -35,7 +40,8 @@
    * celebrations describes how the reward after each word is chosen:
    *   pool:   celebration names to draw from
    *   pick:   'cycle'  — walk the pool in order (1st word, 2nd word, ...)
-   *           'random' — pick at random, never the same one twice in a row
+   *           'random' — shuffle the pool and play it through, then reshuffle for the next
+   *                      loop; never the same one twice in a row
    *   finale: { name, every } — optional; replaces the pool pick on every Nth word
    */
   function createGame(opts) {
@@ -59,6 +65,7 @@
       wordIndex: 0,
       letterIndex: 0,
       wordsCompleted: 0,
+      rewardBag: [],         // what's left of this loop through a 'random' pool
       poolPicks: 0,          // pool position; finales don't advance it
       lastCelebration: null,
     };
@@ -84,11 +91,7 @@
     game.wordIndex++;
     game.letterIndex = 0;
     if (game.wordIndex >= game.queue.length) {
-      const next = shuffle(game.allWords, game.rng);
-      if (next.length > 1 && next[0] === lastWord) {
-        [next[0], next[next.length - 1]] = [next[next.length - 1], next[0]];
-      }
-      game.queue = next;
+      game.queue = reshuffle(game.allWords, lastWord, game.rng);
       game.wordIndex = 0;
     }
   }
@@ -106,11 +109,11 @@
     if (c.pick === 'cycle') {
       name = c.pool[game.poolPicks % c.pool.length];
     } else {
-      // never the same happy animation twice in a row — variety matters to a small human
-      const choices = c.pool.length > 1
-        ? c.pool.filter((x) => x !== game.lastCelebration)
-        : c.pool;
-      name = pickFrom(choices, game.rng);
+      // deal from a shuffled bag, so every reward turns up once before any comes round again
+      if (!game.rewardBag.length) {
+        game.rewardBag = reshuffle(c.pool, game.lastCelebration, game.rng);
+      }
+      name = game.rewardBag.shift();
     }
     game.poolPicks++;
     game.lastCelebration = name;

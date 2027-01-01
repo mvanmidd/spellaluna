@@ -19,11 +19,10 @@
       'BRONTOSAURUS', 'TYRANNOSAURUS',
     ],
 
-    // A random happy animation after each word — then the golden leaf every 3rd word.
+    // One per word in a shuffled order, reshuffled each time through. No finale.
     CELEBRATIONS: {
-      pool: ['snuggle', 'splash', 'tailcrack', 'friends'],
+      pool: ['snuggle', 'splash', 'tailcrack', 'friends', 'goldenleaf'],
       pick: 'random',
-      finale: { name: 'goldenleaf', every: 3 },
     },
   };
 });

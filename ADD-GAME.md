@@ -28,12 +28,12 @@ Pin these down first; everything else follows:
 - **The critter** (wrong letter): something silly that scurries across under the tiles.
   Never punitive — no lost progress, no scary noise.
 - **The happy animations**: 3–5 short scenes, ~6 seconds each.
-- **The finale**: one bigger scene, ~8 seconds, for every Nth word.
+- **A finale** (optional; no current game uses one): a bigger scene for every Nth word.
 - **The word list**: 15–25 words, a mix of lengths, all uppercase A–Z, 2–16 letters.
   A hyphen is allowed inside a word (HI-HAT); it's typed with the minus key.
 
-Then pick how rewards are chosen: `pick: 'cycle'` walks the pool in order (Spellaluna),
-`pick: 'random'` draws at random and never repeats back to back (Spellasaurus). A
+Then pick how rewards are chosen: `pick: 'cycle'` walks the pool in order (no current game),
+`pick: 'random'` shuffles the pool, plays it through, and reshuffles (all the games). A
 `finale` replaces the pool pick every Nth word rather than playing in addition to it.
 
 ## 2. Files to create
@@ -237,8 +237,8 @@ node tools/snap.mjs  <theme> 6                      # play 6 words for real, end
 ```
 
 `snap.mjs` is the one that proves the game works: it types a wrong letter and asserts no
-progress is lost, and reports which celebration fired after each word — check the finale
-lands on every Nth. `scene.mjs` only adds the `.playing` class, so anything your scene's
+progress is lost, and reports which celebration fired after each word — nothing
+should repeat until the whole pool has played. `scene.mjs` only adds the `.playing` class, so anything your scene's
 `start()` hook does (sounds, classes added mid-scene) won't show up in its previews.
 
 Build the art in this order — main scene first, then each celebration — and screenshot
@@ -262,7 +262,7 @@ selector is shared, and a bug there is invisible until the third or fourth word.
 ## 10. Checklist before calling it done
 
 - [ ] `node --test test/` green
-- [ ] `node tools/snap.mjs <new-theme> 6` — no console errors, finale on every Nth word,
+- [ ] `node tools/snap.mjs <new-theme> 6` — no console errors, no repeats within a loop,
       all happy animations seen across a couple of runs
 - [ ] `node tools/snap.mjs spellaluna 3` and `spellasaurus 4` still green
 - [ ] Every scene looked at in a screenshot, mid-animation and at the end

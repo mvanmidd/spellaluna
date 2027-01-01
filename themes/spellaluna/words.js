@@ -17,7 +17,7 @@
       'BUG', 'HUG', 'MAMA', 'WING', 'TREE', 'SUN', 'SKY',
     ],
 
-    // One reward per word, walked in order: hug, fly, mama, hug, ...
-    CELEBRATIONS: { pool: ['hug', 'fly', 'mama'], pick: 'cycle' },
+    // One per word in a shuffled order, reshuffled each time through.
+    CELEBRATIONS: { pool: ['hug', 'fly', 'mama'], pick: 'random' },
   };
 });

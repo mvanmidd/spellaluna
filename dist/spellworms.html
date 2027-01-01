@@ -749,7 +749,7 @@ body {
 #scene-isopod.playing .cb-bubble.b1 { transform: translate(120px, 444px); animation-delay: 0.6s; }
 #scene-isopod.playing .cb-bubble.b2 { transform: translate(720px, 450px) scale(0.8); animation-delay: 2.0s; }
 
-/* --- FINALE: the vent coughs up a rare manganese nodule --- */
+/* --- happy: the vent coughs up a rare manganese nodule --- */
 
 #scene-nodule .host { transform: translate(276px, 478px) scale(0.8); }
 #scene-nodule .prize { transform: translate(456px, 320px) scale(0.15); opacity: 0; }
@@ -959,8 +959,8 @@ body {
 
 /* --- happy: a visit to the shop --- */
 
-#scene-donutshop .teddy { --jx: 435px; --jy: 316px; --js: 0.9; }
-#scene-donutshop .igloo { --jx: 645px; --jy: 318px; --js: 0.9; }
+#scene-donutshop .teddy, #scene-scubadiver .teddy { --jx: 435px; --jy: 316px; --js: 0.9; }
+#scene-donutshop .igloo, #scene-scubadiver .igloo { --jx: 645px; --jy: 318px; --js: 0.9; }
 
 /* she hops over, tube and all */
 #scene-donutshop .host { transform: translate(-70px, 474px) scale(0.9); }
@@ -993,6 +993,47 @@ body {
 #scene-donutshop.playing .cb-bubble { animation: bubble-rise 3.4s ease-in-out infinite; }
 #scene-donutshop.playing .cb-bubble.b1 { transform: translate(60px, 430px) scale(1.6); animation-delay: 0.6s; }
 #scene-donutshop.playing .cb-bubble.b2 { transform: translate(286px, 440px) scale(1.2); animation-delay: 1.8s; }
+
+/* --- happy: Teddy Scubadiver visits the shop --- */
+
+#scene-scubadiver .host { transform: translate(104px, 476px) scale(0.65); }
+#scene-scubadiver .diver { transform-box: view-box; transform: translate(-150px, 130px) rotate(14deg); }
+#scene-scubadiver.playing .diver {
+  animation: diver-in 2.5s ease-out 0.3s forwards, diver-hover 1.5s ease-in-out 2.8s infinite alternate;
+}
+@keyframes diver-in {
+  0%   { transform: translate(-150px, 130px) rotate(14deg); }
+  50%  { transform: translate(60px, 232px) rotate(4deg); }
+  100% { transform: translate(184px, 190px) rotate(-6deg); }
+}
+@keyframes diver-hover {
+  from { transform: translate(184px, 190px) rotate(-6deg); }
+  to   { transform: translate(184px, 184px) rotate(-4deg); }
+}
+/* one donut from Teddy Jellyfish for each visitor */
+#scene-scubadiver .treat { transform: translate(376px, 320px) scale(0.2); opacity: 0; }
+#scene-scubadiver .for-diver { --bite1: 4.3s; --bite2: 5.5s; --tx: 304px; --ty: 188px; --hx: 346px; --hy: 214px; }
+#scene-scubadiver .for-worm  { --bite1: 4.9s; --bite2: 6.1s; --tx: 150px; --ty: 344px; --hx: 270px; --hy: 290px; }
+#scene-scubadiver.playing .for-diver { animation: donut-deliver 1s ease-in-out 3s forwards; }
+#scene-scubadiver.playing .for-worm  { animation: donut-deliver 1.1s ease-in-out 3.5s forwards; }
+@keyframes donut-deliver {
+  0%   { transform: translate(376px, 320px) scale(0.2) rotate(0deg); opacity: 0; }
+  15%  { opacity: 1; }
+  50%  { transform: translate(var(--hx), var(--hy)) scale(0.6) rotate(-180deg); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0.76) rotate(-360deg); opacity: 1; }
+}
+#scene-scubadiver.playing .host .plume { animation: lean-in 0.8s ease-in-out 3.6s forwards; }
+
+/* the regulator keeps bubbling */
+#scene-scubadiver.playing .cb-bubble { animation: bubble-rise 2.2s ease-in-out infinite; }
+#scene-scubadiver.playing .cb-bubble.b1 { transform: translate(216px, 226px) scale(1.1); animation-delay: 2.7s; }
+#scene-scubadiver.playing .cb-bubble.b2 { transform: translate(228px, 232px) scale(0.8); animation-delay: 3.4s; }
+#scene-scubadiver.playing .cb-bubble.b3 { transform: translate(206px, 230px) scale(1.3); animation-delay: 4.1s; }
+#scene-scubadiver.playing .cb-star { animation: star-pop 1.5s ease-out forwards; }
+#scene-scubadiver.playing .cb-star.s1 { transform: translate(286px, 128px) scale(1.4); animation-delay: 4.5s; }
+#scene-scubadiver.playing .cb-star.s2 { transform: translate(210px, 300px) scale(1.4); animation-delay: 5.7s; }
+#scene-scubadiver.playing .cb-heart { animation: heart-float 2s ease-out forwards; }
+#scene-scubadiver.playing .cb-heart.h1 { transform: translate(52px, 320px) scale(1.5); animation-delay: 5.2s; }
 
 /* --- happy: the universe donut --- */
 
@@ -1837,6 +1878,98 @@ body {
       <circle cx="-16" cy="-40" r="14"/>
     </mask>
 
+    <!-- Deep Sea Donuts itself, in two layers so the jellies can float between them:
+         behind the counter, in front of the wall. Drawn in scene coordinates. -->
+    <g id="shop-back">
+      <!-- the back wall, lit from inside -->
+      <rect x="322" y="200" width="436" height="270" rx="10" fill="#5a3a4e"/>
+      <rect x="340" y="214" width="400" height="176" fill="#ffcf8a"/>
+      <rect x="340" y="214" width="400" height="176" fill="#e8745c" opacity="0.28"/>
+    </g>
+    <g id="shop-front">
+      <!-- awning -->
+      <g stroke="none">
+        <path d="M 312,196 L 768,196 L 780,222 L 300,222 Z" fill="#fffaf0"/>
+        <g fill="#ff8fb3">
+          <path d="M 312,196 L 369,196 L 360,222 L 300,222 Z"/>
+          <path d="M 426,196 L 483,196 L 480,222 L 420,222 Z"/>
+          <path d="M 540,196 L 597,196 L 600,222 L 540,222 Z"/>
+          <path d="M 654,196 L 711,196 L 720,222 L 660,222 Z"/>
+        </g>
+      </g>
+
+      <!-- the sign -->
+      <rect x="350" y="118" width="380" height="68" rx="20" fill="#12304a" stroke="#ffd166" stroke-width="5"/>
+      <rect x="410" y="184" width="10" height="14" fill="#ffd166"/>
+      <rect x="660" y="184" width="10" height="14" fill="#ffd166"/>
+      <text x="540" y="163" text-anchor="middle" textLength="252" lengthAdjust="spacingAndGlyphs"
+        font-family="'Arial Rounded MT Bold', 'Chalkboard SE', Helvetica, Arial, sans-serif"
+        font-size="29" font-weight="bold" fill="#fff3bf">DEEP SEA DONUTS</text>
+      <use href="#donut-pink" transform="translate(380, 152) scale(0.42)"/>
+      <use href="#donut-universe" transform="translate(700, 152) scale(0.42)"/>
+
+      <!-- the counter, with names so everyone can read who is who -->
+      <rect x="322" y="390" width="436" height="80" fill="#7c4f63"/>
+      <rect x="310" y="380" width="460" height="16" rx="8" fill="#fffaf0"/>
+      <g font-family="'Arial Rounded MT Bold', 'Chalkboard SE', Helvetica, Arial, sans-serif"
+         font-size="22" font-weight="bold" text-anchor="middle" fill="#3a2408">
+        <rect x="380" y="412" width="110" height="36" rx="10" fill="#ffd98a"/>
+        <text x="435" y="438">TEDDY</text>
+        <rect x="590" y="412" width="110" height="36" rx="10" fill="#d9ccff"/>
+        <text x="645" y="438">IGLOO</text>
+      </g>
+      <!-- today's donuts, on a plate between them -->
+      <ellipse cx="540" cy="380" rx="62" ry="7" fill="#bfe8ff"/>
+      <use href="#donut-manganese" transform="translate(514, 358) scale(0.46)"/>
+      <use href="#donut-universe" transform="translate(562, 358) scale(0.46)"/>
+    </g>
+
+    <!-- Teddy Scubadiver, swimming to the right. Origin at the chest, mouth at (80, 9).
+         The regulator dangles so there's room for a donut. -->
+    <g id="diver-proto">
+      <!-- legs and flippers, kicking -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate"
+          values="-9 -34 4; 11 -34 4; -9 -34 4" dur="0.8s" repeatCount="indefinite"/>
+        <path d="M -34,6 L -84,10" stroke="#17607a" stroke-width="17" stroke-linecap="round"/>
+        <path d="M -84,2 L -126,-8 C -134,4 -134,16 -126,26 L -84,19 Z" fill="#e8912a"/>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="rotate"
+          values="11 -34 4; -9 -34 4; 11 -34 4" dur="0.8s" repeatCount="indefinite"/>
+        <path d="M -34,2 L -84,4" stroke="#1f7f9c" stroke-width="17" stroke-linecap="round"/>
+        <path d="M -84,-5 L -126,-16 C -134,-4 -134,8 -126,18 L -84,12 Z" fill="#ffb13d"/>
+      </g>
+      <!-- air tank -->
+      <rect x="-42" y="-43" width="76" height="25" rx="12" fill="#ffd166"/>
+      <rect x="32" y="-36" width="11" height="11" rx="3" fill="#9aa3ad"/>
+      <text x="-4" y="-25" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
+        font-size="15" font-weight="bold" fill="#3a2408">TEDDY</text>
+      <!-- body -->
+      <rect x="-46" y="-21" width="90" height="42" rx="21" fill="#2497b8"/>
+      <path d="M -30,12 C -8,20 16,20 34,10" stroke="#ffb13d" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M -12,-21 C -18,-6 -18,8 -12,21" stroke="#17607a" stroke-width="6" fill="none"/>
+      <!-- hose and dangling regulator -->
+      <path d="M 40,-31 C 56,-52 20,4 42,38" stroke="#2b3440" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="43" cy="41" r="8" fill="#2b3440"/><circle cx="43" cy="41" r="3.6" fill="#9aa3ad"/>
+      <!-- head: wetsuit hood, face, mask -->
+      <circle cx="64" cy="-8" r="29" fill="#1f7f9c"/>
+      <ellipse cx="71" cy="-5" rx="21" ry="22" fill="#e8b48c"/>
+      <path d="M 36,-14 L 54,-16" stroke="#2b3440" stroke-width="7"/>
+      <rect x="51" y="-24" width="43" height="24" rx="11" fill="#bfeaff" stroke="#ff6b81" stroke-width="5"/>
+      <circle cx="65" cy="-12" r="4.6" fill="#2a1a14"/><circle cx="81" cy="-12" r="4.6" fill="#2a1a14"/>
+      <circle cx="63.6" cy="-13.8" r="1.6" fill="#fff"/><circle cx="79.6" cy="-13.8" r="1.6" fill="#fff"/>
+      <path d="M 71,5 Q 80,18 88,4 Z" fill="#7a3322"/>
+      <!-- waving arm -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate"
+          values="-12 18 8; 16 18 8; -12 18 8" dur="0.9s" repeatCount="indefinite"/>
+        <path d="M 18,8 L 30,36 L 58,46" stroke="#2497b8" stroke-width="14" fill="none"
+          stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="62" cy="47" r="8.5" fill="#e8b48c"/>
+      </g>
+    </g>
+
     <!-- ---------- scenery and effects ---------- -->
 
     <g id="mussel-clump">
@@ -2158,49 +2291,11 @@ body {
     <path class="floor" d="M 0,500 L 0,462 C 220,450 520,476 800,456 L 800,500 Z"/>
     <use href="#rock-proto" transform="translate(66, 466) scale(0.7)"/>
 
-    <!-- the back wall, lit from inside -->
-    <rect x="322" y="200" width="436" height="270" rx="10" fill="#5a3a4e"/>
-    <rect x="340" y="214" width="400" height="176" fill="#ffcf8a"/>
-    <rect x="340" y="214" width="400" height="176" fill="#e8745c" opacity="0.28"/>
-
+    <use href="#shop-back"/>
     <g class="jelly teddy"><use href="#teddy-jelly"/></g>
     <g class="jelly igloo"><use href="#igloo-jelly"/></g>
 
-    <!-- awning -->
-    <g stroke="none">
-      <path d="M 312,196 L 768,196 L 780,222 L 300,222 Z" fill="#fffaf0"/>
-      <g fill="#ff8fb3">
-        <path d="M 312,196 L 369,196 L 360,222 L 300,222 Z"/>
-        <path d="M 426,196 L 483,196 L 480,222 L 420,222 Z"/>
-        <path d="M 540,196 L 597,196 L 600,222 L 540,222 Z"/>
-        <path d="M 654,196 L 711,196 L 720,222 L 660,222 Z"/>
-      </g>
-    </g>
-
-    <!-- the sign -->
-    <rect x="350" y="118" width="380" height="68" rx="20" fill="#12304a" stroke="#ffd166" stroke-width="5"/>
-    <rect x="410" y="184" width="10" height="14" fill="#ffd166"/>
-    <rect x="660" y="184" width="10" height="14" fill="#ffd166"/>
-    <text x="540" y="163" text-anchor="middle" textLength="252" lengthAdjust="spacingAndGlyphs"
-      font-family="'Arial Rounded MT Bold', 'Chalkboard SE', Helvetica, Arial, sans-serif"
-      font-size="29" font-weight="bold" fill="#fff3bf">DEEP SEA DONUTS</text>
-    <use href="#donut-pink" transform="translate(380, 152) scale(0.42)"/>
-    <use href="#donut-universe" transform="translate(700, 152) scale(0.42)"/>
-
-    <!-- the counter, with names so everyone can read who is who -->
-    <rect x="322" y="390" width="436" height="80" fill="#7c4f63"/>
-    <rect x="310" y="380" width="460" height="16" rx="8" fill="#fffaf0"/>
-    <g font-family="'Arial Rounded MT Bold', 'Chalkboard SE', Helvetica, Arial, sans-serif"
-       font-size="22" font-weight="bold" text-anchor="middle" fill="#3a2408">
-      <rect x="380" y="412" width="110" height="36" rx="10" fill="#ffd98a"/>
-      <text x="435" y="438">TEDDY</text>
-      <rect x="590" y="412" width="110" height="36" rx="10" fill="#d9ccff"/>
-      <text x="645" y="438">IGLOO</text>
-    </g>
-    <!-- today's donuts, on a plate between them -->
-    <ellipse cx="540" cy="380" rx="62" ry="7" fill="#bfe8ff"/>
-    <use href="#donut-manganese" transform="translate(514, 358) scale(0.46)"/>
-    <use href="#donut-universe" transform="translate(562, 358) scale(0.46)"/>
+    <use href="#shop-front"/>
 
     <g class="worm host"><use class="plume worm-face happy" href="#worm-plume"/><use class="tube" href="#worm-tube"/></g>
     <g class="treat">
@@ -2213,6 +2308,36 @@ body {
     <use href="#heart-proto" class="cb-heart h3"/>
     <use href="#bubble-proto" class="cb-bubble b1"/>
     <use href="#bubble-proto" class="cb-bubble b2"/>
+  </svg>
+
+  <!-- happy: Teddy Scubadiver swims down to the shop, and there are donuts for everyone -->
+  <svg id="scene-scubadiver" class="scene" viewBox="0 100 800 400" hidden>
+    <rect x="0" y="100" width="800" height="400" fill="url(#water-grad)"/>
+    <ellipse cx="540" cy="330" rx="400" ry="230" fill="url(#warm-glow)"/>
+    <path class="floor" d="M 0,500 L 0,462 C 220,450 520,476 800,456 L 800,500 Z"/>
+    <use href="#rock-proto" transform="translate(236, 468) scale(0.6)"/>
+    <use href="#shop-back"/>
+    <g class="jelly teddy"><use href="#teddy-jelly"/></g>
+    <g class="jelly igloo"><use href="#igloo-jelly"/></g>
+    <use href="#shop-front"/>
+    <g class="worm host"><use class="plume worm-face happy" href="#worm-plume"/><use class="tube" href="#worm-tube"/></g>
+    <g class="diver"><use href="#diver-proto"/></g>
+    <g class="treat for-diver">
+      <use class="whole" href="#donut-universe"/>
+      <g class="bite1"><g mask="url(#bite-one)"><use href="#donut-universe"/></g></g>
+      <g class="bite2"><g mask="url(#bite-two)"><use href="#donut-universe"/></g></g>
+    </g>
+    <g class="treat for-worm">
+      <use class="whole" href="#donut-manganese"/>
+      <g class="bite1"><g mask="url(#bite-one)"><use href="#donut-manganese"/></g></g>
+      <g class="bite2"><g mask="url(#bite-two)"><use href="#donut-manganese"/></g></g>
+    </g>
+    <use href="#bubble-proto" class="cb-bubble b1"/>
+    <use href="#bubble-proto" class="cb-bubble b2"/>
+    <use href="#bubble-proto" class="cb-bubble b3"/>
+    <use href="#star-proto" class="cb-star s1"/>
+    <use href="#star-proto" class="cb-star s2"/>
+    <use href="#heart-proto" class="cb-heart h1"/>
   </svg>
 
   <!-- happy: the signature universe donut, planets and all -->
@@ -2299,7 +2424,7 @@ body {
     <use href="#bubble-proto" class="cb-bubble b2"/>
   </svg>
 
-  <!-- FINALE: the vent coughs up a rare manganese nodule -->
+  <!-- happy: the vent coughs up a rare manganese nodule -->
   <svg id="scene-nodule" class="scene" viewBox="0 100 800 400" hidden>
     <rect x="0" y="100" width="800" height="400" fill="url(#water-grad)"/>
     <ellipse cx="430" cy="400" rx="380" ry="200" fill="url(#warm-glow)"/>
@@ -2361,12 +2486,12 @@ body {
       'DONUT', 'JELLY', 'TEDDY', 'IGLOO', 'CROWN', 'ROYAL', 'THIMBLE', 'UNIVERSE', 'JELLYFISH',
     ],
 
-    // A random visitor to the vent after each word — then the manganese nodule every 4th.
+    // One per word in a shuffled order, reshuffled each time through. No finale.
     CELEBRATIONS: {
       pool: ['crab', 'octopus', 'pompeii', 'alvin', 'isopod', 'eelpout', 'yeticrab', 'clams',
-             'donutshop', 'universedonut', 'manganesedonut'],
+             'donutshop', 'universedonut', 'manganesedonut', 'nodule',
+             'scubadiver'],
       pick: 'random',
-      finale: { name: 'nodule', every: 4 },
     },
   };
 });
@@ -2399,8 +2524,13 @@ body {
     return out;
   }
 
-  function pickFrom(list, rng) {
-    return list[Math.min(Math.floor(rng() * list.length), list.length - 1)];
+  /* Shuffle for another loop, without starting on the item the last loop ended with. */
+  function reshuffle(list, last, rng) {
+    const next = shuffle(list, rng);
+    if (next.length > 1 && next[0] === last) {
+      [next[0], next[next.length - 1]] = [next[next.length - 1], next[0]];
+    }
+    return next;
   }
 
   /*
@@ -2409,7 +2539,8 @@ body {
    * celebrations describes how the reward after each word is chosen:
    *   pool:   celebration names to draw from
    *   pick:   'cycle'  — walk the pool in order (1st word, 2nd word, ...)
-   *           'random' — pick at random, never the same one twice in a row
+   *           'random' — shuffle the pool and play it through, then reshuffle for the next
+   *                      loop; never the same one twice in a row
    *   finale: { name, every } — optional; replaces the pool pick on every Nth word
    */
   function createGame(opts) {
@@ -2433,6 +2564,7 @@ body {
       wordIndex: 0,
       letterIndex: 0,
       wordsCompleted: 0,
+      rewardBag: [],         // what's left of this loop through a 'random' pool
       poolPicks: 0,          // pool position; finales don't advance it
       lastCelebration: null,
     };
@@ -2458,11 +2590,7 @@ body {
     game.wordIndex++;
     game.letterIndex = 0;
     if (game.wordIndex >= game.queue.length) {
-      const next = shuffle(game.allWords, game.rng);
-      if (next.length > 1 && next[0] === lastWord) {
-        [next[0], next[next.length - 1]] = [next[next.length - 1], next[0]];
-      }
-      game.queue = next;
+      game.queue = reshuffle(game.allWords, lastWord, game.rng);
       game.wordIndex = 0;
     }
   }
@@ -2480,11 +2608,11 @@ body {
     if (c.pick === 'cycle') {
       name = c.pool[game.poolPicks % c.pool.length];
     } else {
-      // never the same happy animation twice in a row — variety matters to a small human
-      const choices = c.pool.length > 1
-        ? c.pool.filter((x) => x !== game.lastCelebration)
-        : c.pool;
-      name = pickFrom(choices, game.rng);
+      // deal from a shuffled bag, so every reward turns up once before any comes round again
+      if (!game.rewardBag.length) {
+        game.rewardBag = reshuffle(c.pool, game.lastCelebration, game.rng);
+      }
+      name = game.rewardBag.shift();
     }
     game.poolPicks++;
     game.lastCelebration = name;
@@ -3293,6 +3421,22 @@ body {
       },
     },
 
+    scubadiver: {
+      caption: 'Teddy Scubadiver visits Deep Sea Donuts!',
+      duration: 7800,
+      // the worm's munches go through withMunches; the diver's are just crunches
+      start(scene) {
+        const blub = () => { fx.sweep(180, 420, 0.16, 'sine', 0.09); fx.sweep(240, 560, 0.14, 'sine', 0.07, 0.14); };
+        return withMunches(scene, [4900, 6100], [
+          [500, blub], [1200, blub], [1900, blub],
+          [2800, shopBell],
+          [3100, () => fx.sweep(300, 760, 0.4, 'sine', 0.1)],
+          [3600, () => fx.sweep(260, 660, 0.4, 'sine', 0.1)],
+          [4300, crunch], [5500, crunch],
+        ]);
+      },
+    },
+
     universedonut: {
       caption: 'The famous universe donut! It has stars and planets!',
       duration: 7800,
@@ -3368,7 +3512,6 @@ body {
       fx.mood(plume, 'yucking', 1100, MOODS);
     },
 
-    // the finale saves its big noise for the moment she actually reaches the nodule
     onWordComplete() {
       fanfare();
     },

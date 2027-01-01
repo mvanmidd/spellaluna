@@ -23,12 +23,12 @@
       'DONUT', 'JELLY', 'TEDDY', 'IGLOO', 'CROWN', 'ROYAL', 'THIMBLE', 'UNIVERSE', 'JELLYFISH',
     ],
 
-    // A random visitor to the vent after each word — then the manganese nodule every 4th.
+    // One per word in a shuffled order, reshuffled each time through. No finale.
     CELEBRATIONS: {
       pool: ['crab', 'octopus', 'pompeii', 'alvin', 'isopod', 'eelpout', 'yeticrab', 'clams',
-             'donutshop', 'universedonut', 'manganesedonut'],
+             'donutshop', 'universedonut', 'manganesedonut', 'nodule',
+             'scubadiver'],
       pick: 'random',
-      finale: { name: 'nodule', every: 4 },
     },
   };
 });

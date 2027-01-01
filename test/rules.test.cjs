@@ -114,6 +114,22 @@ test('random celebrations never repeat back to back', () => {
   }
 });
 
+test('random celebrations all play once per loop, in a new order each loop', () => {
+  const pool = ['a', 'b', 'c', 'd', 'e', 'f'];
+  let s = 7; // small seeded generator: varied but reproducible
+  const rng = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const game = createGame({ words: ['UP', 'GO'], rng, celebrations: { pool, pick: 'random' } });
+  const seen = playWords(game, 60 * pool.length).map((e) => e.celebration);
+  const orders = new Set();
+  for (let n = 0; n < seen.length; n += pool.length) {
+    const loop = seen.slice(n, n + pool.length);
+    assert.deepEqual(loop.slice().sort(), pool);
+    orders.add(loop.join());
+  }
+  assert.ok(orders.size > 30, `only ${orders.size} different orders`);
+  for (let n = 1; n < seen.length; n++) assert.notEqual(seen[n], seen[n - 1]);
+});
+
 test('a finale replaces the happy animation every Nth word', () => {
   const game = createGame({
     words: ['UP', 'GO'],

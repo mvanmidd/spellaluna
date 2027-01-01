@@ -254,7 +254,8 @@ empty bars. ADD-GAME.md now says to do it this way. Checked at 1000x542, 1600x60
 
 ## Iteration 7: Deep Sea Donuts
 
-Three more Spellworms rewards in the random pool (now eleven, plus the nodule finale), all at
+Three more Spellworms rewards in the random pool (now twelve: the nodule is no longer
+a finale every 4th word, just one of the random rewards), all at
 a donut shop run by two jellyfish: Teddy Jellyfish, a thimble jelly (`#teddy-jelly`), and
 Igloo, a royal crown jelly (`#igloo-jelly`).
 
@@ -269,3 +270,17 @@ Bites are three drawings of one donut (whole, `.bite1`, `.bite2`, cut with masks
 To test without making noise, `--mute-audio` isn't enough to rely on: stub
 `window.speechSynthesis` as well, since speech may bypass Chrome's audio. Use a separate
 port and `--user-data-dir` so a real browser session is left alone.
+
+## Iteration 8: no pinned prizes, fewer repeats
+
+No game has a finale any more: the golden leaf and the manganese nodule are ordinary members
+of their pools, and Spellaluna's hug / fly / mama no longer play in a fixed order.
+`pick: 'random'` now deals from a shuffled bag: every reward plays once, then the pool is
+reshuffled, never starting with the one that just played. The engine still supports
+`finale` and `pick: 'cycle'`.
+
+## Iteration 9: Teddy Scubadiver
+
+`scubadiver`: a diver (`#diver-proto`, no relation to Teddy Jellyfish) swims down to Deep Sea
+Donuts, and the diver and Spellworm get a donut each. That makes thirteen Spellworms
+rewards. The shop is now `#shop-back` and `#shop-front`, shared with `donutshop`.
