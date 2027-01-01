@@ -278,6 +278,20 @@
       },
     },
 
+    buzzdonuts: {
+      caption: 'Buzz Lightyear visits Deep Sea Donuts!',
+      duration: 8000,
+      start(scene) {
+        const jet = () => fx.noise(0.75, 0, 0.09, 560, 'lowpass');
+        return withMunches(scene, [4950, 5980], [
+          [150, jet], [2100, shopBell],
+          [2800, () => fx.sweep(280, 690, 0.5, 'sine', 0.08)],
+          [3500, () => fx.sweep(260, 540, 0.4, 'sine', 0.08)],
+          [4400, crunch], [5450, crunch], [6230, pop], [6500, jet],
+        ]);
+      },
+    },
+
     universedonut: {
       caption: 'The famous universe donut! It has stars and planets!',
       duration: 7800,
@@ -300,6 +314,19 @@
           beats.push([2250 + i * 170, () => fx.tone(1568 + (i % 3) * 262, 0, 0.12, 'triangle', 0.07)]);
         }
         return withMunches(scene, [5100, 5900], beats);
+      },
+    },
+
+    chocolatedonut: {
+      caption: 'Spellworm loves chocolate frosted deep sea donuts!',
+      duration: 7400,
+      start(scene) {
+        return withMunches(scene, [5100, 5900], [
+          [700, shopBell],
+          [1900, () => fx.sweep(430, 210, 0.7, 'sine', 0.08)], // frosting pours
+          [2700, () => shimmer(0)],
+          [3900, () => fx.sweep(320, 760, 0.5, 'sine', 0.1)], // served to Spellworm
+        ]);
       },
     },
 

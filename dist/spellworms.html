@@ -1035,6 +1035,117 @@ body {
 #scene-scubadiver.playing .cb-heart { animation: heart-float 2s ease-out forwards; }
 #scene-scubadiver.playing .cb-heart.h1 { transform: translate(52px, 320px) scale(1.5); animation-delay: 5.2s; }
 
+/* --- happy: a freshly chocolate-frosted donut --- */
+
+#scene-chocolatedonut .host { transform: translate(150px, 476px) scale(0.9); }
+#scene-chocolatedonut .teddy { --jx: 435px; --jy: 316px; --js: 0.9; }
+#scene-chocolatedonut .igloo { --jx: 645px; --jy: 318px; --js: 0.9; }
+#scene-chocolatedonut .treat {
+  --bite1: 5.1s; --bite2: 5.9s;
+  transform: translate(500px, 320px) scale(0.2); opacity: 0;
+}
+#scene-chocolatedonut.playing .treat {
+  animation: chocolate-arrive 0.8s ease-out 0.9s forwards,
+             chocolate-serve 1s ease-in-out 3.9s forwards;
+}
+@keyframes chocolate-arrive {
+  from { transform: translate(500px, 320px) scale(0.2); opacity: 0; }
+  to   { transform: translate(500px, 320px) scale(0.95); opacity: 1; }
+}
+@keyframes chocolate-serve {
+  from { transform: translate(500px, 320px) scale(0.95); opacity: 1; }
+  to   { transform: translate(232px, 294px) scale(1.1); opacity: 1; }
+}
+#scene-chocolatedonut .icing, #scene-chocolatedonut .frosting-stream { opacity: 0; }
+#scene-chocolatedonut.playing .icing { animation: bite-show 0.6s ease-in 2.3s forwards; }
+#scene-chocolatedonut.playing .frosting-stream { animation: chocolate-pour 1s ease-in-out 1.8s forwards; }
+@keyframes chocolate-pour {
+  0%   { opacity: 0; stroke-dasharray: 0 100; }
+  30%  { opacity: 1; }
+  75%  { opacity: 1; stroke-dasharray: 65 100; }
+  100% { opacity: 0; stroke-dasharray: 65 100; }
+}
+#scene-chocolatedonut.playing .host .plume { animation: lean-in 0.8s ease-in-out 4s forwards; }
+#scene-chocolatedonut.playing .cb-heart { animation: heart-float 2s ease-out forwards; }
+#scene-chocolatedonut.playing .cb-heart.h1 { transform: translate(150px, 236px) scale(1.5); animation-delay: 5.2s; }
+#scene-chocolatedonut.playing .cb-heart.h2 { transform: translate(250px, 216px) scale(1.8); animation-delay: 5.7s; }
+#scene-chocolatedonut.playing .cb-heart.h3 { transform: translate(92px, 260px) scale(1.4); animation-delay: 6.1s; }
+#scene-chocolatedonut.playing .cb-bubble { animation: bubble-rise 3.2s ease-in-out infinite; }
+#scene-chocolatedonut.playing .cb-bubble.b1 { transform: translate(70px, 440px) scale(1.5); animation-delay: 0.5s; }
+#scene-chocolatedonut.playing .cb-bubble.b2 { transform: translate(730px, 446px) scale(1.2); animation-delay: 1.6s; }
+
+/* --- happy: Buzz Lightyear visits Deep Sea Donuts --- */
+
+#scene-buzzdonuts .teddy { --jx: 435px; --jy: 316px; --js: 0.9; }
+#scene-buzzdonuts .igloo { --jx: 645px; --jy: 318px; --js: 0.9; }
+#scene-buzzdonuts .host { transform: translate(82px, 474px) scale(0.61); }
+#scene-buzzdonuts.playing .host .plume { animation: sway 1.35s ease-in-out infinite alternate; }
+#scene-buzzdonuts.playing .host .plume.munching { animation: chew 0.18s ease-in-out 3; }
+#scene-buzzdonuts .buzz { transform: translate(202px, 290px); }
+#scene-buzzdonuts .jet { opacity: 0; }
+#scene-buzzdonuts .for-buzz {
+  --bite1: 4.4s; --bite2: 5.45s;
+  transform: translate(490px, 355px) scale(0.46);
+}
+#scene-buzzdonuts .for-worm {
+  --bite1: 4.95s; --bite2: 5.98s; --tx: 116px; --ty: 344px; --hx: 245px; --hy: 350px;
+  transform: translate(376px, 320px) scale(0.2); opacity: 0;
+}
+#scene-buzzdonuts.playing .for-worm { animation: donut-deliver 1.2s ease-in-out 3.5s forwards; }
+
+#scene-buzzdonuts.playing .buzz {
+  animation: buzz-arrive 1.95s ease-out 0.15s both, buzz-depart 1.15s ease-in 6.5s forwards;
+}
+@keyframes buzz-arrive {
+  0%   { transform: translate(-115px, 220px) rotate(26deg) scale(0.7); }
+  64%  { transform: translate(166px, 243px) rotate(11deg); }
+  100% { transform: translate(202px, 290px); }
+}
+@keyframes buzz-depart {
+  from { transform: translate(202px, 290px); }
+  to   { transform: translate(-100px, 80px) rotate(-40deg) scale(0.7); }
+}
+#scene-buzzdonuts.playing .jet {
+  animation: buzz-thrust 2.1s linear, buzz-thrust 1.15s linear 6.5s;
+}
+@keyframes buzz-thrust {
+  0%, 30%, 60% { opacity: 0.9; }
+  15%, 45%, 75% { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+
+/* Toss from the counter, then raise the donut to Buzz's mouth for each bite. */
+#scene-buzzdonuts.playing .for-buzz { animation: katani-serve 3.55s ease-in-out 2.8s forwards; }
+@keyframes katani-serve {
+  0%   { transform: translate(490px, 355px) scale(0.46); }
+  14%  { transform: translate(363px, 229px) rotate(-18deg) scale(0.7); }
+  30%  { transform: translate(255px, 276px) scale(0.76); }
+  45%, 75%, 96% { transform: translate(254px, 254px) scale(0.76); opacity: 1; }
+  55%, 85% { transform: translate(255px, 276px) scale(0.76); opacity: 1; }
+  100% { transform: translate(247px, 254px) scale(0.4); opacity: 0; }
+}
+#scene-buzzdonuts.playing .buzz-mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: buzz-chew 0.18s ease-in-out 4.4s 3 alternate,
+             buzz-chew 0.18s ease-in-out 5.45s 3 alternate;
+}
+@keyframes buzz-chew { to { transform: scaleY(0.35); } }
+
+#scene-buzzdonuts.playing .cb-star { animation: star-pop 1.5s ease-out forwards; }
+#scene-buzzdonuts.playing .s1 { transform: translate(291px, 224px) scale(1.3); animation-delay: 4.4s; }
+#scene-buzzdonuts.playing .s2 { transform: translate(131px, 299px) scale(1.2); animation-delay: 4.95s; }
+#scene-buzzdonuts.playing .s3 { transform: translate(145px, 181px) scale(1.5); animation-delay: 6.5s; }
+#scene-buzzdonuts.playing .cb-bubble { animation: bubble-rise 3.1s ease-in-out infinite; }
+#scene-buzzdonuts.playing .b1 { transform: translate(36px, 403px) scale(1.4); animation-delay: 0.3s; }
+#scene-buzzdonuts.playing .b2 { transform: translate(286px, 444px) scale(1.1); animation-delay: 1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  #celebration #scene-buzzdonuts.playing * { animation: none; }
+  #scene-buzzdonuts.playing .for-buzz { transform: translate(255px, 276px) scale(0.76); }
+  #scene-buzzdonuts.playing .for-worm { transform: translate(116px, 344px) scale(0.76); opacity: 1; }
+}
+
 /* --- happy: the universe donut --- */
 
 #scene-universedonut .host { transform: translate(150px, 476px) scale(0.9); }
@@ -1856,6 +1967,25 @@ body {
       <use href="#donut-plain"/>
       <use href="#manganese-icing"/>
     </g>
+    <!-- chocolate frosting and bright sea-salt sprinkles -->
+    <g id="chocolate-icing">
+      <use href="#donut-glaze" fill="#543023" stroke="#543023"/>
+      <path d="M -34,-20 C -18,-39 10,-43 32,-22" fill="none" stroke="#9a6041"
+        stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+      <g fill="#ffe0a0">
+        <circle cx="-31" cy="-9" r="2.6"/><circle cx="-14" cy="-31" r="2.4"/>
+        <circle cx="12" cy="-27" r="2.8"/><circle cx="34" cy="-4" r="2.5"/>
+        <circle cx="26" cy="24" r="2.7"/><circle cx="-7" cy="32" r="2.5"/>
+      </g>
+      <g fill="#9fe8e6">
+        <circle cx="-27" cy="20" r="2.5"/><circle cx="4" cy="-37" r="2.4"/>
+        <circle cx="35" cy="12" r="2.5"/><circle cx="12" cy="30" r="2.5"/>
+      </g>
+    </g>
+    <g id="donut-chocolate">
+      <use href="#donut-plain"/>
+      <use href="#chocolate-icing"/>
+    </g>
     <g id="donut-pink">
       <use href="#donut-plain"/>
       <use href="#donut-glaze" fill="#ff8fb3" stroke="#ff8fb3"/>
@@ -2340,6 +2470,79 @@ body {
     <use href="#heart-proto" class="cb-heart h1"/>
   </svg>
 
+  <!-- happy: Buzz Lightyear and Spellworm meet at Deep Sea Donuts -->
+  <svg id="scene-buzzdonuts" class="scene" viewBox="0 100 800 400" hidden>
+    <defs>
+      <g id="katani-pastry">
+        <!-- Cream-filled, not a ring: a dome of icing and a ribbon of cream. -->
+        <path d="M -42,7 C -44,-29 -14,-39 5,-35 C 31,-35 46,-16 42,9 C 39,29 19,36 0,36 C -23,36 -40,27 -42,7 Z"
+          fill="#df9142" stroke="#8c4b32" stroke-width="3"/>
+        <path d="M -39,12 Q 0,34 40,12 Q 38,21 32,24 Q -4,41 -34,23 Z" fill="#fff0ae"/>
+        <path d="M -41,1 C -43,-24 -22,-37 2,-36 C 26,-37 45,-20 42,1 Q 34,15 25,4 Q 18,-1 11,9 Q 3,21 -7,10 Q -14,1 -23,8 Q -35,16 -41,1 Z"
+          fill="#f8e5ff"/>
+        <path d="M -26,-16 Q -13,-28 5,-27" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <use href="#star-proto" transform="translate(15, -12) scale(0.65)"/>
+        <path d="M -22,-6 l5,-2 M -5,-19 l4,3 M 28,-17 l3,4 M 28,-1 l4,-2" stroke="#9980e1" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </defs>
+    <rect x="0" y="100" width="800" height="400" fill="url(#water-grad)"/>
+    <ellipse cx="540" cy="330" rx="400" ry="230" fill="url(#warm-glow)"/>
+    <path class="floor" d="M 0,500 L 0,462 C 220,450 520,476 800,456 L 800,500 Z"/>
+    <use href="#rock-proto" transform="translate(236, 468) scale(0.6)"/>
+    <use href="#shop-back"/>
+    <g class="jelly teddy"><use href="#teddy-jelly"/></g>
+    <g class="jelly igloo"><use href="#igloo-jelly"/></g>
+    <use href="#shop-front"/>
+
+    <g class="worm host"><use class="plume worm-face happy" href="#worm-plume"/><use class="tube" href="#worm-tube"/></g>
+    <g class="treat for-worm">
+      <use class="whole" href="#donut-pink"/>
+      <g class="bite1"><g mask="url(#bite-one)"><use href="#donut-pink"/></g></g>
+      <g class="bite2"><g mask="url(#bite-two)"><use href="#donut-pink"/></g></g>
+    </g>
+    <g class="buzz" stroke-linejoin="round">
+      <!-- Striped jet wings and exhaust, behind the suit. -->
+      <g class="jet" fill="#8bedff">
+        <path d="M -46,31 Q -68,55 -56,88 Q -43,67 -32,35 Z"/>
+        <path d="M -23,35 Q -32,67 -19,91 Q -10,61 -8,35 Z"/>
+      </g>
+      <path d="M -20,-5 L -91,-32 L -97,-6 L -27,26 L 78,1 L 76,-25 Z" fill="#7760b6" stroke="#30264c" stroke-width="4"/>
+      <path d="M -90,-29 L -22,-6 L -27,6 L -93,-18 Z M 75,-23 L 23,-7 L 27,5 L 76,-12 Z" fill="#faf7ff"/>
+      <path d="M -74,-24 l9,3 -5,12 -10,-4 Z M -54,-17 l9,3 -5,12 -10,-4 Z M 62,-19 l-10,3 4,12 10,-4 Z" fill="#ef5878"/>
+      <circle cx="-94" cy="-11" r="5" fill="#ff7a88"/><circle cx="77" cy="-4" r="5" fill="#adf77e"/>
+      <!-- Boots, chest plate and arms. -->
+      <path d="M -27,32 L -33,76 -9,76 0,36 M 8,35 L 13,77 37,77 32,31" fill="#f3f2ff" stroke="#514571" stroke-width="4"/>
+      <path d="M -34,68 H -10 L -6,83 H -39 Z M 12,68 H 36 L 47,83 H 12 Z" fill="#9cdb4f" stroke="#514571" stroke-width="4"/>
+      <path d="M -33,-3 Q -49,3 -43,22 L -34,40" fill="none" stroke="#ebe9fb" stroke-width="18" stroke-linecap="round"/>
+      <path d="M -35,-11 Q -3,-26 33,-10 L 39,29 Q 7,54 -31,36 Z" fill="#f7f5ff" stroke="#514571" stroke-width="4"/>
+      <path d="M -35,-11 Q -3,-26 33,-10 L 36,14 Q 8,26 -34,14 Z" fill="#a9e75f" stroke="#514571" stroke-width="3"/>
+      <rect x="-17" y="-3" width="18" height="10" rx="3" fill="#60bafe" stroke="#514571" stroke-width="2"/>
+      <circle cx="12" cy="5" r="3" fill="#f05472"/><circle cx="21" cy="3" r="3" fill="#785ac9"/>
+      <path d="M 33,2 Q 46,4 44,19 L 49,22 54,9" fill="none" stroke="#f3f2ff" stroke-width="15" stroke-linecap="round"/>
+      <circle cx="55" cy="6" r="9" fill="#a9e75f" stroke="#514571" stroke-width="3"/>
+      <!-- Purple cowl, square chin and clear helmet dome. -->
+      <path d="M -38,-14 V -45 A 41,41 0 0 1 44,-45 V -15 Z" fill="#b4e6ff" fill-opacity="0.19" stroke="#c8eaff" stroke-width="3"/>
+      <path d="M -29,-53 C -23,-75 6,-78 21,-62 L 25,-25 -28,-23 Z" fill="#8054bc"/>
+      <path d="M -12,-59 Q 7,-68 23,-54 L 26,-44 33,-40 27,-35 Q 29,-23 18,-20 L -2,-24 Q -9,-30 -11,-43 Z"
+        fill="#ffc099" stroke="#594068" stroke-width="2"/>
+      <path d="M 6,-51 l7,-2 M 20,-51 l5,1" stroke="#573c59" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="12" cy="-46" rx="2.5" ry="3.1" fill="#29345e"/><ellipse cx="23" cy="-46" rx="2" ry="2.8" fill="#29345e"/>
+      <path class="buzz-mouth" d="M 13,-34 Q 20,-32 27,-35 Q 22,-25 13,-34 Z" fill="#6f304c"/>
+      <path d="M -28,-56 Q -23,-68 -12,-72" fill="none" stroke="#effcff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M -39,-17 Q 0,-10 44,-17" fill="none" stroke="#7162a1" stroke-width="7"/>
+    </g>
+    <g class="treat for-buzz">
+      <use class="whole" href="#katani-pastry"/>
+      <g class="bite1"><g mask="url(#bite-one)"><use href="#katani-pastry"/></g></g>
+      <g class="bite2"><g mask="url(#bite-two)"><use href="#katani-pastry"/></g></g>
+    </g>
+    <use href="#star-proto" class="cb-star s1"/>
+    <use href="#star-proto" class="cb-star s2"/>
+    <use href="#star-proto" class="cb-star s3"/>
+    <use href="#bubble-proto" class="cb-bubble b1"/>
+    <use href="#bubble-proto" class="cb-bubble b2"/>
+  </svg>
+
   <!-- happy: the signature universe donut, planets and all -->
   <svg id="scene-universedonut" class="scene" viewBox="0 100 800 400" hidden>
     <rect x="0" y="100" width="800" height="400" fill="url(#water-grad)"/>
@@ -2424,6 +2627,30 @@ body {
     <use href="#bubble-proto" class="cb-bubble b2"/>
   </svg>
 
+  <!-- happy: Teddy frosts a fresh chocolate donut just for Spellworm -->
+  <svg id="scene-chocolatedonut" class="scene" viewBox="0 100 800 400" hidden>
+    <rect x="0" y="100" width="800" height="400" fill="url(#water-grad)"/>
+    <ellipse cx="540" cy="330" rx="400" ry="230" fill="url(#warm-glow)"/>
+    <path class="floor" d="M 0,500 L 0,462 C 220,450 520,476 800,456 L 800,500 Z"/>
+    <use href="#shop-back"/>
+    <g class="jelly teddy"><use href="#teddy-jelly"/></g>
+    <g class="jelly igloo"><use href="#igloo-jelly"/></g>
+    <use href="#shop-front"/>
+    <g class="worm host"><use class="plume worm-face happy" href="#worm-plume"/><use class="tube" href="#worm-tube"/></g>
+    <g class="treat">
+      <g class="whole"><use href="#donut-plain"/><use class="icing" href="#chocolate-icing"/></g>
+      <g class="bite1"><g mask="url(#bite-one)"><use href="#donut-chocolate"/></g></g>
+      <g class="bite2"><g mask="url(#bite-two)"><use href="#donut-chocolate"/></g></g>
+    </g>
+    <path class="frosting-stream" d="M 500,230 Q 490,260 500,291" fill="none"
+      stroke="#543023" stroke-width="11" stroke-linecap="round"/>
+    <use href="#heart-proto" class="cb-heart h1"/>
+    <use href="#heart-proto" class="cb-heart h2"/>
+    <use href="#heart-proto" class="cb-heart h3"/>
+    <use href="#bubble-proto" class="cb-bubble b1"/>
+    <use href="#bubble-proto" class="cb-bubble b2"/>
+  </svg>
+
   <!-- happy: the vent coughs up a rare manganese nodule -->
   <svg id="scene-nodule" class="scene" viewBox="0 100 800 400" hidden>
     <rect x="0" y="100" width="800" height="400" fill="url(#water-grad)"/>
@@ -2484,13 +2711,14 @@ body {
       'ATLANTIS', 'MANGANESE', 'SUBMARINE',
       // from Deep Sea Donuts, where Teddy is a thimble jelly and Igloo a royal crown jelly
       'DONUT', 'JELLY', 'TEDDY', 'IGLOO', 'CROWN', 'ROYAL', 'THIMBLE', 'UNIVERSE', 'JELLYFISH',
+      'CHOCOLATE', 'FROSTED',
     ],
 
     // One per word in a shuffled order, reshuffled each time through. No finale.
     CELEBRATIONS: {
       pool: ['crab', 'octopus', 'pompeii', 'alvin', 'isopod', 'eelpout', 'yeticrab', 'clams',
-             'donutshop', 'universedonut', 'manganesedonut', 'nodule',
-             'scubadiver'],
+             'donutshop', 'universedonut', 'manganesedonut', 'chocolatedonut', 'nodule',
+             'scubadiver', 'buzzdonuts'],
       pick: 'random',
     },
   };
@@ -2932,6 +3160,7 @@ body {
   let phase = 'start'; // 'start' | 'playing' | 'celebrating' | 'adding-word'
   let sceneCleanup = null;
   let celebrationTimers = [];
+  let celebrationFrame = null;
   const el = {};
 
   /* ---------- chrome the engine owns outright ---------- */
@@ -3054,7 +3283,12 @@ body {
     }
     scene.removeAttribute('hidden');
     // next frame, so re-adding .playing restarts the CSS animations from the top
-    requestAnimationFrame(() => requestAnimationFrame(() => scene.classList.add('playing')));
+    celebrationFrame = requestAnimationFrame(() => {
+      celebrationFrame = requestAnimationFrame(() => {
+        celebrationFrame = null;
+        scene.classList.add('playing');
+      });
+    });
 
     if (spec.start) sceneCleanup = spec.start(scene, ev) || null;
 
@@ -3065,6 +3299,10 @@ body {
   }
 
   function endCelebration() {
+    if (celebrationFrame !== null) {
+      cancelAnimationFrame(celebrationFrame);
+      celebrationFrame = null;
+    }
     el.celebration.hidden = true;
     el.celebration.classList.remove('finale');
     for (const s of allScenes()) s.classList.remove('playing');
@@ -3118,7 +3356,13 @@ body {
   }
 
   function onKeyDown(e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (phase === 'celebrating' && e.key === ' ') {
+      e.preventDefault();
+      if (!e.repeat) endCelebration();
+      return;
+    }
+    if (e.repeat) return;
     if (phase === 'start') { begin(); return; }
     if (phase !== 'playing') return;
     // without preventDefault the same keystroke lands in the input we just focused
@@ -3437,6 +3681,20 @@ body {
       },
     },
 
+    buzzdonuts: {
+      caption: 'Buzz Lightyear visits Deep Sea Donuts!',
+      duration: 8000,
+      start(scene) {
+        const jet = () => fx.noise(0.75, 0, 0.09, 560, 'lowpass');
+        return withMunches(scene, [4950, 5980], [
+          [150, jet], [2100, shopBell],
+          [2800, () => fx.sweep(280, 690, 0.5, 'sine', 0.08)],
+          [3500, () => fx.sweep(260, 540, 0.4, 'sine', 0.08)],
+          [4400, crunch], [5450, crunch], [6230, pop], [6500, jet],
+        ]);
+      },
+    },
+
     universedonut: {
       caption: 'The famous universe donut! It has stars and planets!',
       duration: 7800,
@@ -3459,6 +3717,19 @@ body {
           beats.push([2250 + i * 170, () => fx.tone(1568 + (i % 3) * 262, 0, 0.12, 'triangle', 0.07)]);
         }
         return withMunches(scene, [5100, 5900], beats);
+      },
+    },
+
+    chocolatedonut: {
+      caption: 'Spellworm loves chocolate frosted deep sea donuts!',
+      duration: 7400,
+      start(scene) {
+        return withMunches(scene, [5100, 5900], [
+          [700, shopBell],
+          [1900, () => fx.sweep(430, 210, 0.7, 'sine', 0.08)], // frosting pours
+          [2700, () => shimmer(0)],
+          [3900, () => fx.sweep(320, 760, 0.5, 'sine', 0.1)], // served to Spellworm
+        ]);
       },
     },
 

@@ -21,6 +21,7 @@
   let phase = 'start'; // 'start' | 'playing' | 'celebrating' | 'adding-word'
   let sceneCleanup = null;
   let celebrationTimers = [];
+  let celebrationFrame = null;
   const el = {};
 
   /* ---------- chrome the engine owns outright ---------- */
@@ -143,7 +144,12 @@
     }
     scene.removeAttribute('hidden');
     // next frame, so re-adding .playing restarts the CSS animations from the top
-    requestAnimationFrame(() => requestAnimationFrame(() => scene.classList.add('playing')));
+    celebrationFrame = requestAnimationFrame(() => {
+      celebrationFrame = requestAnimationFrame(() => {
+        celebrationFrame = null;
+        scene.classList.add('playing');
+      });
+    });
 
     if (spec.start) sceneCleanup = spec.start(scene, ev) || null;
 
@@ -154,6 +160,10 @@
   }
 
   function endCelebration() {
+    if (celebrationFrame !== null) {
+      cancelAnimationFrame(celebrationFrame);
+      celebrationFrame = null;
+    }
     el.celebration.hidden = true;
     el.celebration.classList.remove('finale');
     for (const s of allScenes()) s.classList.remove('playing');
@@ -207,7 +217,13 @@
   }
 
   function onKeyDown(e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (phase === 'celebrating' && e.key === ' ') {
+      e.preventDefault();
+      if (!e.repeat) endCelebration();
+      return;
+    }
+    if (e.repeat) return;
     if (phase === 'start') { begin(); return; }
     if (phase !== 'playing') return;
     // without preventDefault the same keystroke lands in the input we just focused

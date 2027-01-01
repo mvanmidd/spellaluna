@@ -8,6 +8,7 @@
  *   node tools/snap.mjs spellaluna
  *   node tools/snap.mjs spellasaurus 3
  *   BUNDLE=1 node tools/snap.mjs spellasaurus   # play dist/<theme>.html (see tools/bundle.mjs)
+ *   SKIP=1 node tools/snap.mjs spellasaurus     # test skipping celebrations with Space
  */
 import { writeFileSync, mkdirSync } from 'node:fs';
 
@@ -64,7 +65,8 @@ async function shot(name) {
 }
 
 async function press(key) {
-  const code = /^[a-z]$/i.test(key) ? 'Key' + key.toUpperCase() : key === '-' ? 'Minus' : key;
+  const code = /^[a-z]$/i.test(key) ? 'Key' + key.toUpperCase()
+    : key === '-' ? 'Minus' : key === ' ' ? 'Space' : key;
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key, code });
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key, code });
 }
@@ -132,12 +134,21 @@ for (let n = 1; n <= wordCount; n++) {
   console.log(`word ${n} (${word}) ->`, scene || '(no scene)');
   if (!scene) throw new Error('no celebration scene playing after ' + word);
   await shot(`05-${n}-${scene.replace('scene-', '')}`);
-  await sleep(1600);
-  await shot(`06-${n}-${scene.replace('scene-', '')}-late`);
-  if (n < wordCount) {
-    word = await waitForNewWord(word);
-    console.log(`word ${n + 1}:`, word);
+  if (process.env.SKIP) {
+    await press(' ');
+    const next = await currentWord();
+    const ready = await evaluate(`window.SpellEngine.phase === 'playing' &&
+      document.getElementById('celebration').hidden && !document.querySelector('.tile.done')`);
+    if (!ready || !next || next === word || await playingScene()) {
+      throw new Error('Space did not skip directly to a fresh word');
+    }
+    word = next;
+  } else {
+    await sleep(1600);
+    await shot(`06-${n}-${scene.replace('scene-', '')}-late`);
+    if (n < wordCount) word = await waitForNewWord(word);
   }
+  if (n < wordCount) console.log(`word ${n + 1}:`, word);
 }
 
 console.log('celebrations seen:', seen.join(', '));

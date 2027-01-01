@@ -21,13 +21,14 @@
       'ATLANTIS', 'MANGANESE', 'SUBMARINE',
       // from Deep Sea Donuts, where Teddy is a thimble jelly and Igloo a royal crown jelly
       'DONUT', 'JELLY', 'TEDDY', 'IGLOO', 'CROWN', 'ROYAL', 'THIMBLE', 'UNIVERSE', 'JELLYFISH',
+      'CHOCOLATE', 'FROSTED',
     ],
 
     // One per word in a shuffled order, reshuffled each time through. No finale.
     CELEBRATIONS: {
       pool: ['crab', 'octopus', 'pompeii', 'alvin', 'isopod', 'eelpout', 'yeticrab', 'clams',
-             'donutshop', 'universedonut', 'manganesedonut', 'nodule',
-             'scubadiver'],
+             'donutshop', 'universedonut', 'manganesedonut', 'chocolatedonut', 'nodule',
+             'scubadiver', 'buzzdonuts'],
       pick: 'random',
     },
   };

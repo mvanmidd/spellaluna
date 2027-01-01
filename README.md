@@ -23,6 +23,7 @@ Press any key to start, then type the word shown in the tiles.
   - *Spellasaurus*: snuggling her mommy, splashing in the water, a tail
     crack, playing with friends, or the golden leaf at the very top of the tree.
   - Every game shuffles its celebrations and plays them all before any repeats.
+  - **Press Space** to skip the celebration and go straight to the next word.
 
 The 🔊 button (top right) mutes speech and sound effects. **Press `+`** to add a word of
 your own for the hero to spell next.
