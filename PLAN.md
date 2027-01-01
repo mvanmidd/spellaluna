@@ -251,3 +251,21 @@ ground flat out to both ends) with extra ferns, a tree, rocks, mussels, two more
 and a pair of amps just outside the edges, so wide windows show more of the world instead of
 empty bars. ADD-GAME.md now says to do it this way. Checked at 1000x542, 1600x600,
 1200x820, 700x900 and 390x844.
+
+## Iteration 7: Deep Sea Donuts
+
+Three more Spellworms rewards in the random pool (now eleven, plus the nodule finale), all at
+a donut shop run by two jellyfish: Teddy Jellyfish, a thimble jelly (`#teddy-jelly`), and
+Igloo, a royal crown jelly (`#igloo-jelly`).
+
+- `donutshop`: Spellworm hops over, tube and all, and Teddy tosses her a donut.
+- `universedonut`: the signature donut, with planets in orbit round it.
+- `manganesedonut`: baked in the vent, then sprinkled with crystals by Teddy.
+- Nine new words: DONUT, JELLY, TEDDY, IGLOO, CROWN, ROYAL, THIMBLE, UNIVERSE, JELLYFISH.
+
+Bites are three drawings of one donut (whole, `.bite1`, `.bite2`, cut with masks) swapped at
+`--bite1` / `--bite2` in theme.css. Keep those in step with the munch times in theme.js.
+
+To test without making noise, `--mute-audio` isn't enough to rely on: stub
+`window.speechSynthesis` as well, since speech may bypass Chrome's audio. Use a separate
+port and `--user-data-dir` so a real browser session is left alone.

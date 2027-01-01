@@ -55,6 +55,31 @@
     fx.tone(880, 0.1, 0.12, 'triangle', 0.08);
   }
 
+  function hop() {
+    fx.sweep(150, 330, 0.16, 'sine', 0.14);
+    fx.noise(0.1, 0, 0.07, 300, 'lowpass');
+  }
+
+  function shopBell() {
+    fx.tone(1318.5, 0, 0.5, 'sine', 0.12);
+    fx.tone(1046.5, 0.2, 0.6, 'sine', 0.12);
+  }
+
+  function crunch() {
+    [0, 0.13, 0.26].forEach((t) => fx.noise(0.08, t, 0.16, 1500, 'bandpass'));
+  }
+
+  /* Donut scenes: run the beats, and have the visiting worm chew at each bite. */
+  function withMunches(scene, bites, beats) {
+    const face = scene.querySelector('.host .plume');
+    const chews = bites.flatMap((t) => [
+      [t, () => { face.classList.add('munching'); crunch(); }],
+      [t + 550, () => face.classList.remove('munching')],
+    ]);
+    const cancel = E.steps(beats.concat(chews));
+    return () => { cancel(); face.classList.remove('munching'); };
+  }
+
   function rumble(dur) {
     fx.noise(dur, 0, 0.11, 180, 'lowpass');
     fx.sweep(70, 130, dur, 'triangle', 0.06);
@@ -220,6 +245,45 @@
           });
         }
         return E.steps(beats.filter(([t]) => t < 6200));
+      },
+    },
+
+    // Deep Sea Donuts, run by Teddy Jellyfish (a thimble jelly) and Igloo (a royal crown
+    // jelly). The munch times match --bite1 / --bite2 in theme.css.
+    donutshop: {
+      caption: 'Teddy Jellyfish and Igloo say: welcome to Deep Sea Donuts!',
+      duration: 7200,
+      start(scene) {
+        return withMunches(scene, [4400, 5200], [
+          [900, hop], [1500, hop], [2020, hop],           // each landing
+          [2200, shopBell],
+          [2900, () => fx.sweep(300, 760, 0.5, 'sine', 0.1)],   // the toss
+        ]);
+      },
+    },
+
+    universedonut: {
+      caption: 'The famous universe donut! It has stars and planets!',
+      duration: 7800,
+      start(scene) {
+        return withMunches(scene, [5300, 6100], [
+          [700, () => fx.sweep(90, 720, 1.1, 'sine', 0.12)],    // a very small big bang
+          [1700, () => shimmer(0)],
+          [2700, () => shimmer(0)],
+          [3800, () => fx.sweep(520, 300, 1.1, 'sine', 0.06)],
+        ]);
+      },
+    },
+
+    manganesedonut: {
+      caption: 'A tasty manganese donut, hot from the vent!',
+      duration: 7600,
+      start(scene) {
+        const beats = [[500, () => { rumble(0.5); pop(); }], [3600, () => shimmer(0)]];
+        for (let i = 0; i < 7; i++) {                     // crystals tinkling down
+          beats.push([2250 + i * 170, () => fx.tone(1568 + (i % 3) * 262, 0, 0.12, 'triangle', 0.07)]);
+        }
+        return withMunches(scene, [5100, 5900], beats);
       },
     },
 

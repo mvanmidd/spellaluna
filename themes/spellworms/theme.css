@@ -619,3 +619,167 @@ body {
 #scene-clams.playing .cb-star.s1 { transform: translate(300px, 250px) scale(1.5); animation-delay: 2.6s; }
 #scene-clams.playing .cb-star.s2 { transform: translate(520px, 226px) scale(1.7); animation-delay: 3.1s; }
 #scene-clams.playing .cb-star.s3 { transform: translate(400px, 186px) scale(1.9); animation-delay: 3.6s; }
+
+/* ---------- Deep Sea Donuts: three visits to Teddy and Igloo's shop ---------- */
+
+#celebration .jelly, #celebration .treat, #celebration .treat > *,
+#celebration .batch, #celebration .sprinkle { transform-box: view-box; }
+
+/* jellies bob in place: each scene sets where (--jx, --jy) and how big (--js) */
+#celebration .jelly { transform: translate(var(--jx), var(--jy)) scale(var(--js)); }
+#celebration .playing .jelly { animation: jelly-bob 1.3s ease-in-out infinite alternate; }
+#celebration .playing .jelly.igloo { animation-duration: 1.6s; animation-delay: -0.8s; }
+@keyframes jelly-bob {
+  from { transform: translate(var(--jx), calc(var(--jy) + 5px)) scale(calc(var(--js) * 1.03), calc(var(--js) * 0.97)); }
+  to   { transform: translate(var(--jx), calc(var(--jy) - 6px)) scale(calc(var(--js) * 0.97), calc(var(--js) * 1.03)); }
+}
+
+/* A donut is three drawings: whole, bitten, nearly gone. They swap at --bite1 and --bite2,
+   which each scene sets to match the munches in theme.js. */
+#celebration .treat .bite1, #celebration .treat .bite2 { opacity: 0; }
+#celebration .playing .treat .whole { animation: bite-hide 1ms linear var(--bite1) forwards; }
+#celebration .playing .treat .bite1 {
+  animation: bite-show 1ms linear var(--bite1) forwards, bite-hide 1ms linear var(--bite2) forwards;
+}
+#celebration .playing .treat .bite2 { animation: bite-show 1ms linear var(--bite2) forwards; }
+@keyframes bite-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bite-hide { from { opacity: 1; } to { opacity: 0; } }
+
+@keyframes lean-in {
+  from { transform: translate(0px, -202px) rotate(0deg); }
+  to   { transform: translate(0px, -202px) rotate(12deg); }
+}
+
+/* --- happy: a visit to the shop --- */
+
+#scene-donutshop .teddy { --jx: 435px; --jy: 316px; --js: 0.9; }
+#scene-donutshop .igloo { --jx: 645px; --jy: 318px; --js: 0.9; }
+
+/* she hops over, tube and all */
+#scene-donutshop .host { transform: translate(-70px, 474px) scale(0.9); }
+#scene-donutshop.playing .host { animation: tube-hop 1.8s linear 0.3s forwards; }
+@keyframes tube-hop {
+  0%    { transform: translate(-70px, 474px) scale(0.9); }
+  16.6% { transform: translate(-28px, 436px) scale(0.87, 0.94) rotate(4deg); }
+  33.3% { transform: translate(14px, 474px) scale(0.95, 0.84); }
+  50%   { transform: translate(58px, 436px) scale(0.87, 0.94) rotate(4deg); }
+  66.6% { transform: translate(102px, 474px) scale(0.95, 0.84); }
+  83.3% { transform: translate(146px, 436px) scale(0.87, 0.94) rotate(4deg); }
+  95%   { transform: translate(188px, 474px) scale(0.95, 0.84); }
+  100%  { transform: translate(188px, 474px) scale(0.9); }
+}
+#scene-donutshop.playing .host .plume { animation: lean-in 0.8s ease-in-out 2.3s forwards; }
+
+/* Teddy tosses her a donut over the counter */
+#scene-donutshop .treat { --bite1: 4.4s; --bite2: 5.2s; transform: translate(376px, 320px) scale(0.2); opacity: 0; }
+#scene-donutshop.playing .treat { animation: donut-toss 1.3s ease-in-out 2.8s forwards; }
+@keyframes donut-toss {
+  0%   { transform: translate(376px, 320px) scale(0.2) rotate(0deg); opacity: 0; }
+  15%  { opacity: 1; }
+  50%  { transform: translate(310px, 236px) scale(0.75) rotate(-180deg); opacity: 1; }
+  100% { transform: translate(246px, 292px) scale(0.85) rotate(-360deg); opacity: 1; }
+}
+#scene-donutshop.playing .cb-heart { animation: heart-float 2s ease-out forwards; }
+#scene-donutshop.playing .cb-heart.h1 { transform: translate(150px, 236px) scale(1.5); animation-delay: 4.5s; }
+#scene-donutshop.playing .cb-heart.h2 { transform: translate(246px, 226px) scale(1.8); animation-delay: 4.9s; }
+#scene-donutshop.playing .cb-heart.h3 { transform: translate(92px, 262px) scale(1.4); animation-delay: 5.3s; }
+#scene-donutshop.playing .cb-bubble { animation: bubble-rise 3.4s ease-in-out infinite; }
+#scene-donutshop.playing .cb-bubble.b1 { transform: translate(60px, 430px) scale(1.6); animation-delay: 0.6s; }
+#scene-donutshop.playing .cb-bubble.b2 { transform: translate(286px, 440px) scale(1.2); animation-delay: 1.8s; }
+
+/* --- happy: the universe donut --- */
+
+#scene-universedonut .host { transform: translate(150px, 476px) scale(0.9); }
+#scene-universedonut .teddy { --jx: 622px; --jy: 222px; --js: 0.95; }
+#scene-universedonut .igloo { --jx: 672px; --jy: 380px; --js: 0.9; }
+#scene-universedonut .space { opacity: 0; }
+#scene-universedonut .space ellipse { filter: blur(22px); }
+#scene-universedonut.playing .space { animation: bite-show 1.6s ease-out 0.5s forwards; }
+
+/* it swells up like a little big bang, hangs there, then drifts over to be eaten */
+#scene-universedonut .treat { --bite1: 5.3s; --bite2: 6.1s; transform: translate(400px, 280px) scale(0.05); opacity: 0; }
+#scene-universedonut.playing .treat {
+  animation: big-bang 1.3s ease-out 0.7s forwards, drift-over 1.3s ease-in-out 3.8s forwards;
+}
+@keyframes big-bang {
+  0%   { transform: translate(400px, 280px) scale(0.05); opacity: 0; }
+  20%  { opacity: 1; }
+  70%  { transform: translate(400px, 280px) scale(1.95); opacity: 1; }
+  100% { transform: translate(400px, 280px) scale(1.7); opacity: 1; }
+}
+@keyframes drift-over {
+  from { transform: translate(400px, 280px) scale(1.7); opacity: 1; }
+  to   { transform: translate(232px, 294px) scale(1.3); opacity: 1; }
+}
+/* ends on a whole turn, so the bitten drawings line up with it */
+#scene-universedonut.playing .treat .spin { animation: donut-spin 4.4s ease-in-out 0.7s forwards; }
+@keyframes donut-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+#scene-universedonut.playing .planets { animation: bite-hide 0.5s linear 3.7s forwards; }
+#scene-universedonut.playing .host .plume { animation: lean-in 0.9s ease-in-out 4s forwards; }
+
+#scene-universedonut.playing .cb-star { animation: star-pop 1.6s ease-out forwards; }
+#scene-universedonut.playing .cb-star.s1 { transform: translate(270px, 190px) scale(1.5); animation-delay: 1.5s; }
+#scene-universedonut.playing .cb-star.s2 { transform: translate(520px, 170px) scale(1.4); animation-delay: 1.9s; }
+#scene-universedonut.playing .cb-star.s3 { transform: translate(500px, 390px) scale(1.7); animation-delay: 2.3s; }
+#scene-universedonut.playing .cb-star.s4 { transform: translate(320px, 210px) scale(1.6); animation-delay: 5.4s; }
+#scene-universedonut.playing .cb-star.s5 { transform: translate(90px, 200px) scale(1.5); animation-delay: 5.8s; }
+
+/* --- happy: the manganese donut --- */
+
+#scene-manganesedonut .host { transform: translate(150px, 476px) scale(0.9); }
+#scene-manganesedonut .teddy { --jx: 372px; --jy: 202px; --js: 0.8; }
+#scene-manganesedonut .igloo { --jx: 694px; --jy: 214px; --js: 0.9; }
+
+/* out of the vent, under Teddy for its crystals, then over to her */
+#scene-manganesedonut .treat { --bite1: 5.1s; --bite2: 5.9s; transform: translate(569px, 300px) scale(0.3); opacity: 0; }
+#scene-manganesedonut.playing .treat {
+  animation: donut-bake 1.5s ease-in-out 0.5s forwards, donut-serve 0.9s ease-in-out 3.9s forwards;
+}
+@keyframes donut-bake {
+  0%   { transform: translate(569px, 300px) scale(0.3) rotate(0deg); opacity: 0; }
+  12%  { opacity: 1; }
+  45%  { transform: translate(540px, 206px) scale(0.9) rotate(-120deg); opacity: 1; }
+  100% { transform: translate(372px, 340px) scale(1.3) rotate(-360deg); opacity: 1; }
+}
+@keyframes donut-serve {
+  from { transform: translate(372px, 340px) scale(1.3); opacity: 1; }
+  to   { transform: translate(228px, 294px) scale(1.2); opacity: 1; }
+}
+#scene-manganesedonut .icing { opacity: 0; }
+#scene-manganesedonut.playing .icing { animation: bite-show 1.1s ease-in 2.5s forwards; }
+
+#scene-manganesedonut .sprinkle { opacity: 0; }
+#scene-manganesedonut.playing .sprinkle { animation: sprinkle-fall 0.6s ease-in var(--d) 2; }
+@keyframes sprinkle-fall {
+  0%   { transform: translate(var(--sx), 262px) scale(0.45) rotate(0deg); opacity: 0; }
+  20%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translate(var(--sx), 318px) scale(0.45) rotate(160deg); opacity: 0; }
+}
+#scene-manganesedonut .k1 { --sx: 332px; --d: 2.2s; }
+#scene-manganesedonut .k2 { --sx: 350px; --d: 2.45s; }
+#scene-manganesedonut .k3 { --sx: 366px; --d: 2.3s; }
+#scene-manganesedonut .k4 { --sx: 382px; --d: 2.55s; }
+#scene-manganesedonut .k5 { --sx: 398px; --d: 2.25s; }
+#scene-manganesedonut .k6 { --sx: 414px; --d: 2.4s; }
+
+#scene-manganesedonut .batch { opacity: 0; }
+#scene-manganesedonut.playing .batch { animation: batch-rise 2.6s ease-out var(--d) infinite; }
+@keyframes batch-rise {
+  0%   { transform: translate(569px, 296px) scale(0.16) rotate(0deg); opacity: 0; }
+  15%  { opacity: 1; }
+  75%  { opacity: 1; }
+  100% { transform: translate(var(--bx), 80px) scale(0.5) rotate(200deg); opacity: 0; }
+}
+#scene-manganesedonut .n1 { --bx: 500px; --d: 2.2s; }
+#scene-manganesedonut .n2 { --bx: 590px; --d: 3.1s; }
+#scene-manganesedonut .n3 { --bx: 545px; --d: 4.0s; }
+
+#scene-manganesedonut.playing .host .plume { animation: lean-in 0.9s ease-in-out 3.9s forwards; }
+#scene-manganesedonut.playing .cb-star { animation: star-pop 1.5s ease-out forwards; }
+#scene-manganesedonut.playing .cb-star.s1 { transform: translate(300px, 230px) scale(1.4); animation-delay: 5.2s; }
+#scene-manganesedonut.playing .cb-star.s2 { transform: translate(82px, 216px) scale(1.6); animation-delay: 5.5s; }
+#scene-manganesedonut.playing .cb-star.s3 { transform: translate(210px, 180px) scale(1.5); animation-delay: 5.8s; }
+#scene-manganesedonut.playing .cb-bubble { animation: bubble-rise 3.2s ease-in-out infinite; }
+#scene-manganesedonut.playing .cb-bubble.b1 { transform: translate(70px, 440px) scale(1.6); animation-delay: 0.5s; }
+#scene-manganesedonut.playing .cb-bubble.b2 { transform: translate(734px, 446px) scale(1.3); animation-delay: 1.8s; }

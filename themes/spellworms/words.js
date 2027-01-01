@@ -19,11 +19,14 @@
       'PYRITE', 'ISOPOD', 'SAMPLE', 'NODULE',
       'CHIMNEY', 'SULFIDE', 'BENTHIC', 'OCTOPUS', 'POMPEII', 'MINERAL', 'EELPOUT',
       'ATLANTIS', 'MANGANESE', 'SUBMARINE',
+      // from Deep Sea Donuts, where Teddy is a thimble jelly and Igloo a royal crown jelly
+      'DONUT', 'JELLY', 'TEDDY', 'IGLOO', 'CROWN', 'ROYAL', 'THIMBLE', 'UNIVERSE', 'JELLYFISH',
     ],
 
     // A random visitor to the vent after each word — then the manganese nodule every 4th.
     CELEBRATIONS: {
-      pool: ['crab', 'octopus', 'pompeii', 'alvin', 'isopod', 'eelpout', 'yeticrab', 'clams'],
+      pool: ['crab', 'octopus', 'pompeii', 'alvin', 'isopod', 'eelpout', 'yeticrab', 'clams',
+             'donutshop', 'universedonut', 'manganesedonut'],
       pick: 'random',
       finale: { name: 'nodule', every: 4 },
     },
